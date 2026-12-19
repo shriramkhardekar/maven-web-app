@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         DOCKER_HUB_USER = 'shriramk02'                          // Docker Hub username
-        DOCKER_HUB_CRED = '9449d280-ceba-4bb6-a973-0d8a97cf0d7f' // Jenkins credential ID
+        DOCKER_HUB_CRED = 'dockerhub-credentials'              // Jenkins credential ID
         IMAGE_NAME     = 'myapp'                                 // Docker image name
         K8S_DEPLOYMENT = 'mavenwebappdeployment'                // Kubernetes deployment name
         K8S_CONTAINER  = 'mavenwebappcontainer'                 // Container name in deployment
