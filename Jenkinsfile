@@ -70,7 +70,7 @@ pipeline {
         stage('K8s Deploy') {
             steps {
                 sh '''
-                    kubectl apply -f deployment.yaml -n ${K8S_NAMESPACE}
+                    kubectl apply -f deploy-k8s.yml -n ${K8S_NAMESPACE}
 
                     kubectl set image deployment/${K8S_DEPLOYMENT} \
                     ${K8S_CONTAINER}=${DOCKER_HUB_USER}/${IMAGE_NAME}:${BUILD_NUMBER} \
