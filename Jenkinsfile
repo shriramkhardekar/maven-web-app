@@ -31,12 +31,16 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube-Server') {
-                    sh 'mvn sonar:sonar'
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube-Server') {
+            sh '''
+                mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                -Dsonar.projectKey=maven-web-app \
+                -Dsonar.projectName=maven-web-app
+            '''
         }
+    }
+}
 
         stage('Build Docker Image') {
             steps {
