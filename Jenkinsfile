@@ -32,7 +32,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('sonar-9.9.8') {
+                withSonarQubeEnv('SonarQube-Server') {
                     sh 'mvn sonar:sonar'
                 }
             }
