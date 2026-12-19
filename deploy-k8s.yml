@@ -1,27 +1,20 @@
 ---
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: Service
 metadata:
- name: mavenwebappdeployment
+  name: mavenwebappsvc
+  namespace: devops
+  labels:
+    app: mavenwebapp
 spec:
- replicas: 2
- strategy: 
-    type: Recreate
- selector: 
-   matchLabels: 
-     app: mavenwebapp
- template:
-  metadata:
-   name: mavenwebapppod
-   labels:
-     app: mavenwebapp	 
-  spec: 
-    containers:
-    - name: mavenwebappcontainer
-      image: shriramk02/maven-web-app:BUILD_NUMBER
-      imagePullPolicy: Always
-      ports:
-      - containerPort: 8080
+  type: LoadBalancer
+  selector:
+    app: mavenwebapp
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
 ---
 apiVersion: v1
 kind: Service
